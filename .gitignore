@@ -1,0 +1,38 @@
+# =============================================================================
+#  kendo_man — 公開対象ホワイトリスト方式の .gitignore
+#  方針: いったん全て無視し、公開するファイルだけを明示的に許可(!)する。
+#        公開物を増やす際は下に "!パス" を追記する。
+# =============================================================================
+
+# --- まず全て無視 ---
+/*
+
+# --- ルート ---
+!/.gitignore
+!/README.md
+
+# --- code/ : ファームウェア（最小限のソースのみ。.pio/.vscode/.git は除外）---
+!/code/
+/code/*
+!/code/kendo_man.cpp
+!/code/platformio.ini
+
+# --- pcb/ : KiCad ソース＋使用中ライブラリ（バックアップ/履歴/ローカル状態は除外）---
+!/pcb/
+/pcb/*
+!/pcb/kendo_man.kicad_pro
+!/pcb/kendo_man.kicad_sch
+!/pcb/kendo_man.kicad_pcb
+!/pcb/fp-lib-table
+!/pcb/sym-lib-table
+!/pcb/00_MyLibrary.lib
+!/pcb/00_MyLibrary.dcm
+!/pcb/kendo_man-rescue.kicad_sym
+!/pcb/00_MyFootPrintLibrary.pretty/
+# 除外のまま（必要なら許可に変更）: *.kicad_prl, *.kicad_pcb-bak,
+#   esp32_mpu6050_drv8825_backup_*, *-backups/, .history/
+
+# --- model/ : 3Dプリント用モデル（3mf のみ）---
+!/model/
+/model/*
+!/model/*.3mf
